@@ -7,214 +7,395 @@
     
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 
     <style>
         :root {
-            --primary-color: #2c3e50;
-            --accent-color: #e67e22;
-            --bg-light: #f8f9fa;
+            --primary: #2c3e50;
+            --accent: #d35400; /* Burnt Orange for artistic feel */
+            --bg-light: #fdfbf7; /* Warm paper-like off-white */
+            --transition: all 0.4s ease;
         }
 
         body {
             font-family: 'Lato', sans-serif;
-            color: var(--primary-color);
-            background-color: #fff;
+            color: var(--primary);
+            background-color: var(--bg-light);
+            overflow-x: hidden;
         }
 
-        h1, h2, h3, .navbar-brand {
+        h1, h2, h3, h4, .navbar-brand {
             font-family: 'Playfair Display', serif;
         }
 
-        /* Hero Section */
-        .hero-section {
-            background-color: var(--bg-light);
-            padding: 100px 0;
-            text-align: center;
+        /* --- Navbar --- */
+        .navbar {
+            transition: var(--transition);
+            padding: 15px 0;
+            background: transparent;
         }
         
-        .hero-title {
-            font-size: 3.5rem;
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            backdrop-filter: blur(10px);
+            padding: 10px 0;
+        }
+
+        .nav-link {
             font-weight: 700;
+            color: var(--primary) !important;
+            margin-left: 15px;
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--accent);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #fdfbf7 0%, #fae8d8 100%);
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            line-height: 1.2;
             margin-bottom: 20px;
         }
 
-        .hero-subtitle {
+        .hero .lead {
             font-size: 1.5rem;
-            color: #7f8c8d;
-            margin-bottom: 30px;
-        }
-
-        /* Portfolio Cards */
-        .project-card {
-            border: none;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            height: 100%;
-            background: #fff;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-        }
-
-        .project-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
-        }
-
-        .card-img-top {
-            height: 250px;
-            object-fit: cover;
-            background-color: #ddd; /* Placeholder color */
-        }
-
-        .card-body {
-            padding: 1.5rem;
+            color: #555;
+            font-weight: 300;
         }
 
         .btn-custom {
-            background-color: var(--primary-color);
+            background-color: var(--primary);
             color: white;
-            border-radius: 30px;
-            padding: 10px 25px;
-            transition: all 0.3s;
+            padding: 12px 30px;
+            border-radius: 50px;
+            border: 2px solid var(--primary);
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
         }
 
         .btn-custom:hover {
-            background-color: var(--accent-color);
-            color: white;
+            background-color: transparent;
+            color: var(--primary);
+            transform: translateY(-3px);
         }
 
-        /* About Section */
-        .about-section {
-            padding: 80px 0;
+        /* --- Cards --- */
+        .project-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            height: 100%;
         }
 
-        /* Footer */
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .card-img-wrapper {
+            overflow: hidden;
+            height: 250px;
+        }
+
+        .card-img-top {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .project-card:hover .card-img-top {
+            transform: scale(1.1);
+        }
+
+        .card-body {
+            padding: 2rem;
+        }
+
+        /* --- Education Timeline --- */
+        .timeline-item {
+            padding: 30px;
+            border-left: 3px solid var(--accent);
+            position: relative;
+            background: white;
+            margin-bottom: 20px;
+            border-radius: 0 10px 10px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            transition: var(--transition);
+        }
+
+        .timeline-item:hover {
+            padding-left: 40px;
+            background: #fffcf8;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: var(--accent);
+            border-radius: 50%;
+            left: -9px;
+            top: 35px;
+        }
+
+        /* --- Footer --- */
         footer {
-            background-color: var(--primary-color);
+            background-color: var(--primary);
             color: white;
-            padding: 40px 0;
-            text-align: center;
+            padding: 60px 0 30px;
         }
-        
-        footer a {
+
+        .social-icon {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.3);
             color: white;
             margin: 0 10px;
+            transition: var(--transition);
+            text-decoration: none;
             font-size: 1.2rem;
+        }
+
+        .social-icon:hover {
+            background-color: var(--accent);
+            border-color: var(--accent);
+            color: white;
+            transform: rotate(360deg);
+        }
+
+        /* Mobile Fixes */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.8rem; }
+            .hero { text-align: center; height: auto; padding: 150px 0 80px; }
         }
     </style>
 </head>
 <body>
 
-    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
+    <nav class="navbar navbar-expand-lg fixed-top">
         <div class="container">
-            <a class="navbar-brand fs-3" href="#">Rajasee Kale</a>
+            <a class="navbar-brand fs-2" href="#">RK.</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="#portfolio">Work</a></li>
                     <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#work">Work</a></li>
                     <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
                 </ul>
             </div>
         </div>
     </nav>
 
-    <section class="hero-section">
-        <div class="container">
-            <h1 class="hero-title">Hello, I'm Rajasee.</h1>
-            <p class="hero-subtitle">Design Student @ Symbiosis Institute of Design, Pune</p>
-            <p class="lead mb-4">Crafting visual stories through Photography, Typography, and Social Design.</p>
-            <a href="#portfolio" class="btn btn-custom btn-lg">View My Work</a>
-        </div>
-    </section>
-
-    <section id="portfolio" class="py-5">
-        <div class="container">
-            <div class="text-center mb-5">
-                <h2 class="display-5">Selected Projects</h2>
-                <div class="div-separator"></div>
-            </div>
-            
-            <div class="row g-4">
-                <div class="col-md-6 col-lg-6">
-                    <div class="card project-card">
-                        <img src="https://images.unsplash.com/photo-1554048612-387768052bf7?auto=format&fit=crop&q=80&w=800" class="card-img-top" alt="Photography Portfolio">
-                        <div class="card-body">
-                            <h5 class="card-title">Photography Portfolio</h5>
-                            <p class="card-text text-muted">A collection of visual narratives and photographic explorations.</p>
-                            <a href="https://www.canva.com/design/DAG4quqS5s0/RyQFSvRcMl906PRouMsErw/view" target="_blank" class="btn btn-outline-dark mt-2">View Project <i class="fas fa-external-link-alt ms-1"></i></a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-6 col-lg-6">
-                    <div class="card project-card">
-                        <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&q=80&w=800" class="card-img-top" alt="Social Awareness Drive">
-                        <div class="card-body">
-                            <h5 class="card-title">Social Awareness Drive</h5>
-                            <p class="card-text text-muted">Campaign design focused on social impact and community awareness.</p>
-                            <a href="https://www.canva.com/design/DAGuU0Sy6cw/bv14veH6wum5KojMldTjFg/view" target="_blank" class="btn btn-outline-dark mt-2">View Project <i class="fas fa-external-link-alt ms-1"></i></a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-6 col-lg-6">
-                    <div class="card project-card">
-                        <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&q=80&w=800" class="card-img-top" alt="Typography Cards">
-                        <div class="card-body">
-                            <h5 class="card-title">Typography Cards Design</h5>
-                            <p class="card-text text-muted">Exploring type as image through creative card designs.</p>
-                            <a href="https://www.canva.com/design/DAG3WtdloEk/pWF7bTeIStI5OwyAOE2qZA/view" target="_blank" class="btn btn-outline-dark mt-2">View Project <i class="fas fa-external-link-alt ms-1"></i></a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-6 col-lg-6">
-                    <div class="card project-card">
-                        <img src="https://images.unsplash.com/photo-1586717791821-3f44a5638d48?auto=format&fit=crop&q=80&w=800" class="card-img-top" alt="Design Project">
-                        <div class="card-body">
-                            <h5 class="card-title">Featured Design Work</h5>
-                            <p class="card-text text-muted">Additional design explorations and visual communication projects.</p>
-                            <a href="https://www.canva.com/design/DAG3BTmc-9c/cZERwDfposssH3JKkYNzJA/view" target="_blank" class="btn btn-outline-dark mt-2">View Project <i class="fas fa-external-link-alt ms-1"></i></a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="about" class="about-section bg-light">
+    <section class="hero">
         <div class="container">
             <div class="row align-items-center">
-                <div class="col-lg-8 mx-auto text-center">
-                    <h2 class="mb-4">About Me</h2>
-                    <p class="lead">
-                        I am a 2nd-year Design Student at the <strong>Symbiosis Institute of Design, Pune</strong>. 
-                        My journey involves exploring various facets of design, from the subtle art of typography 
-                        to the impactful nature of social campaigns. I am passionate about creating visual systems 
-                        that communicate effectively and aesthetically.
-                    </p>
+                <div class="col-lg-7" data-aos="fade-right" data-aos-duration="1000">
+                    <span class="text-uppercase text-muted ls-2 fw-bold mb-2 d-block">Portfolio</span>
+                    <h1>Hello, I'm <span style="color: var(--accent);">Rajasee Kale</span>.</h1>
+                    <p class="lead mb-4">Design Student @ Symbiosis Institute of Design, Pune. [cite_start]<br>Crafting visual stories through Photography, Typography, and Social Design[cite: 5, 6].</p>
+                    <a href="#work" class="btn btn-custom">View My Projects</a>
+                    <a href="#contact" class="btn btn-custom ms-2" style="background:transparent; color: var(--primary);">Contact Me</a>
+                </div>
+                <div class="col-lg-5 d-none d-lg-block" data-aos="fade-left" data-aos-duration="1000">
+                    <img src="https://images.unsplash.com/photo-1493934558415-9d19f0b2b4d2?auto=format&fit=crop&q=80&w=800" class="img-fluid rounded-circle shadow-lg" alt="Abstract Design">
                 </div>
             </div>
         </div>
     </section>
 
-    <footer id="contact">
-        <div class="container">
-            <h3>Get In Touch</h3>
-            <p class="mb-4">Feel free to reach out for collaborations or just a chat about design.</p>
-            <div class="social-links mb-4">
-                <a href="#"><i class="fab fa-linkedin"></i></a>
-                <a href="#"><i class="fab fa-behance"></i></a>
-                <a href="#"><i class="fas fa-envelope"></i></a>
+    <section id="about" class="py-5">
+        <div class="container py-5">
+            <div class="row align-items-center">
+                <div class="col-md-5 mb-4 mb-md-0" data-aos="zoom-in">
+                    <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&q=80&w=800" class="img-fluid rounded-4 shadow" alt="Rajasee Kale">
+                </div>
+                <div class="col-md-7 ps-md-5" data-aos="fade-up">
+                    <h2 class="mb-4">About Me</h2>
+                    [cite_start]<p class="lead text-muted">I am passionate about creating visual systems that communicate effectively and aesthetically[cite: 40, 41].</p>
+                    <p>
+                        I am a 2nd-year Design Student at the <strong>Symbiosis Institute of Design, Pune</strong>. 
+                        My journey involves exploring various facets of design, from the subtle art of typography 
+                        [cite_start]to the impactful nature of social campaigns[cite: 38, 39]. I believe design is not just about making things look good, 
+                        but about solving problems and telling compelling stories.
+                    </p>
+                    
+                    <div class="row mt-4">
+                        <div class="col-sm-4 mb-3">
+                            <h5 class="fw-bold"><i class="fas fa-camera text-secondary me-2"></i> Photography</h5>
+                        </div>
+                        <div class="col-sm-4 mb-3">
+                            <h5 class="fw-bold"><i class="fas fa-font text-secondary me-2"></i> Typography</h5>
+                        </div>
+                        <div class="col-sm-4 mb-3">
+                            <h5 class="fw-bold"><i class="fas fa-users text-secondary me-2"></i> Social Design</h5>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <small>&copy; 2024 Rajasee Kale. All Rights Reserved.</small>
         </div>
-    </footer>
+    </section>
+
+    <section id="education" class="py-5 bg-white">
+        <div class="container">
+            <h2 class="text-center mb-5" data-aos="fade-up">Education & Experience</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    
+                    <div class="timeline-item" data-aos="fade-up" data-aos-delay="100">
+                        <span class="text-muted small">2023 - Present</span>
+                        <h4 class="mt-1">Bachelor of Design (B.Des)</h4>
+                        <p class="mb-0 text-secondary">Symbiosis Institute of Design, Pune</p>
+                        <p class="mt-2 text-muted">Currently in 2nd Year. [cite_start]Focusing on Graphic Design, Typography, and Visual Communication[cite: 5, 38].</p>
+                    </div>
+
+                    <div class="timeline-item" data-aos="fade-up" data-aos-delay="200">
+                        <span class="text-muted small">2021 - 2023</span>
+                        <h4 class="mt-1">High School Education</h4>
+                        <p class="mb-0 text-secondary">Previous Institute Name</p>
+                        <p class="mt-2 text-muted">Foundation in arts and visual studies.</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="work" class="py-5" style="background-color: var(--bg-light);">
+        <div class="container py-5">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <span class="text-uppercase text-muted fw-bold ls-2">My Portfolio</span>
+                <h2 class="display-5 mt-2">Selected Works</h2>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card project-card">
+                        <div class="card-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&q=80&w=800" class="card-img-top" alt="Photography">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Photography Portfolio</h5>
+                            [cite_start]<p class="card-text text-muted">A collection of visual narratives and photographic explorations[cite: 16].</p>
+                            <a href="https://www.canva.com/design/DAG4quqS5s0/RyQFSvRcMl906PRouMsErw/view" target="_blank" class="btn btn-outline-dark btn-sm rounded-pill mt-2">View Project <i class="fas fa-arrow-right ms-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card project-card">
+                        <div class="card-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&q=80&w=800" class="card-img-top" alt="Social Drive">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Social Awareness Drive</h5>
+                            [cite_start]<p class="card-text text-muted">Campaign design focused on social impact and community awareness[cite: 19].</p>
+                            <a href="https://www.canva.com/design/DAGuU0Sy6cw/bv14veH6wum5KojMldTjFg/view" target="_blank" class="btn btn-outline-dark btn-sm rounded-pill mt-2">View Project <i class="fas fa-arrow-right ms-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card project-card">
+                        <div class="card-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1620646233562-f2a31da03776?auto=format&fit=crop&q=80&w=800" class="card-img-top" alt="Typography">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Typography Cards Design</h5>
+                            [cite_start]<p class="card-text text-muted">Exploring type as image through creative card designs[cite: 27].</p>
+                            <a href="https://www.canva.com/design/DAG3WtdloEk/pWF7bTeIStI5OwyAOE2qZA/view" target="_blank" class="btn btn-outline-dark btn-sm rounded-pill mt-2">View Project <i class="fas fa-arrow-right ms-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="card project-card">
+                        <div class="card-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&q=80&w=800" class="card-img-top" alt="Design Work">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Featured Design Work</h5>
+                            [cite_start]<p class="card-text text-muted">Additional design explorations and visual communication projects[cite: 31].</p>
+                            <a href="https://www.canva.com/design/DAG3BTmc-9c/cZERwDfposssH3JKkYNzJA/view" target="_blank" class="btn btn-outline-dark btn-sm rounded-pill mt-2">View Project <i class="fas fa-arrow-right ms-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <footer>
+            <div class="container text-center" data-aos="zoom-in">
+                <h2 class="mb-3">Get In Touch</h2>
+                [cite_start]<p class="mb-5 text-white-50">Feel free to reach out for collaborations or just a chat about design[cite: 43].</p>
+                
+                <div class="d-flex justify-content-center mb-5">
+                    <a href="mailto:your.email@example.com" class="social-icon"><i class="fas fa-envelope"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-behance"></i></a> <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                </div>
+                
+                <div class="border-top border-secondary pt-4">
+                    <small class="text-white-50">&copy; 2024 Rajasee Kale. [cite_start]All Rights Reserved[cite: 45].</small>
+                </div>
+            </div>
+        </footer>
+    </section>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize Animate On Scroll
+        AOS.init({
+            once: true, // Animation happens only once
+            offset: 100, // Offset (in px) from the original trigger point
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+                document.querySelector('.navbar').classList.add('scrolled');
+            } else {
+                document.querySelector('.navbar').classList.remove('scrolled');
+            }
+        });
+    </script>
 </body>
 </html>
