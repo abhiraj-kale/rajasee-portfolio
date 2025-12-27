@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rajasee Kale | Design Portfolio</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #e67e22;
+            --bg-light: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            color: var(--primary-color);
+            background-color: #fff;
+        }
+
+        h1, h2, h3, .navbar-brand {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background-color: var(--bg-light);
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+        }
+
+        /* Portfolio Cards */
+        .project-card {
+            border: none;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .card-img-top {
+            height: 250px;
+            object-fit: cover;
+            background-color: #ddd; /* Placeholder color */
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        .btn-custom {
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 30px;
+            padding: 10px 25px;
+            transition: all 0.3s;
+        }
+
+        .btn-custom:hover {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 80px 0;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+        
+        footer a {
+            color: white;
+            margin: 0 10px;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fs-3" href="#">Rajasee Kale</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#portfolio">Work</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-section">
+        <div class="container">
+            <h1 class="hero-title">Hello, I'm Rajasee.</h1>
+            <p class="hero-subtitle">Design Student @ Symbiosis Institute of Design, Pune</p>
+            <p class="lead mb-4">Crafting visual stories through Photography, Typography, and Social Design.</p>
+            <a href="#portfolio" class="btn btn-custom btn-lg">View My Work</a>
+        </div>
+    </section>
+
+    <section id="portfolio" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5">Selected Projects</h2>
+                <div class="div-separator"></div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-6">
+                    <div class="card project-card">
+                        <img src="https://images.unsplash.com/photo-1554048612-387768052bf7?auto=format&fit=crop&q=80&w=800" class="card-img-top" alt="Photography Portfolio">
+                        <div class="card-body">
+                            <h5 class="card-title">Photography Portfolio</h5>
+                            <p class="card-text text-muted">A collection of visual narratives and photographic explorations.</p>
+                            <a href="https://www.canva.com/design/DAG4quqS5s0/RyQFSvRcMl906PRouMsErw/view" target="_blank" class="btn btn-outline-dark mt-2">View Project <i class="fas fa-external-link-alt ms-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-6">
+                    <div class="card project-card">
+                        <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&q=80&w=800" class="card-img-top" alt="Social Awareness Drive">
+                        <div class="card-body">
+                            <h5 class="card-title">Social Awareness Drive</h5>
+                            <p class="card-text text-muted">Campaign design focused on social impact and community awareness.</p>
+                            <a href="https://www.canva.com/design/DAGuU0Sy6cw/bv14veH6wum5KojMldTjFg/view" target="_blank" class="btn btn-outline-dark mt-2">View Project <i class="fas fa-external-link-alt ms-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-6">
+                    <div class="card project-card">
+                        <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&q=80&w=800" class="card-img-top" alt="Typography Cards">
+                        <div class="card-body">
+                            <h5 class="card-title">Typography Cards Design</h5>
+                            <p class="card-text text-muted">Exploring type as image through creative card designs.</p>
+                            <a href="https://www.canva.com/design/DAG3WtdloEk/pWF7bTeIStI5OwyAOE2qZA/view" target="_blank" class="btn btn-outline-dark mt-2">View Project <i class="fas fa-external-link-alt ms-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-6">
+                    <div class="card project-card">
+                        <img src="https://images.unsplash.com/photo-1586717791821-3f44a5638d48?auto=format&fit=crop&q=80&w=800" class="card-img-top" alt="Design Project">
+                        <div class="card-body">
+                            <h5 class="card-title">Featured Design Work</h5>
+                            <p class="card-text text-muted">Additional design explorations and visual communication projects.</p>
+                            <a href="https://www.canva.com/design/DAG3BTmc-9c/cZERwDfposssH3JKkYNzJA/view" target="_blank" class="btn btn-outline-dark mt-2">View Project <i class="fas fa-external-link-alt ms-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about-section bg-light">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="mb-4">About Me</h2>
+                    <p class="lead">
+                        I am a 2nd-year Design Student at the <strong>Symbiosis Institute of Design, Pune</strong>. 
+                        My journey involves exploring various facets of design, from the subtle art of typography 
+                        to the impactful nature of social campaigns. I am passionate about creating visual systems 
+                        that communicate effectively and aesthetically.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <h3>Get In Touch</h3>
+            <p class="mb-4">Feel free to reach out for collaborations or just a chat about design.</p>
+            <div class="social-links mb-4">
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-behance"></i></a>
+                <a href="#"><i class="fas fa-envelope"></i></a>
+            </div>
+            <small>&copy; 2024 Rajasee Kale. All Rights Reserved.</small>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
